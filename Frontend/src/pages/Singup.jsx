@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import axios from "axios";
+import axios from "../api/axios.js";
 import toast from "react-hot-toast";
 
 const Singup = () => {
@@ -20,7 +20,7 @@ const Singup = () => {
 
     try {
       const res = await axios.post(
-        "http://localhost:8000/pwm/api/user/signup",
+        "/pwm/api/user/signup",
         user,
         {
           headers: {

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import axios from "axios";
+import axios from "../api/axios.js";
 import toast from "react-hot-toast";
 const Login = () => {
   const Navigate=useNavigate()
@@ -18,7 +18,7 @@ const Login = () => {
 
     try {
       const res = await axios.post(
-        "http://localhost:8000/pwm/api/user/login",
+        "/pwm/api/user/login",
         user,
         {
           headers: {

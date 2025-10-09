@@ -1,5 +1,5 @@
 import passwordModel from "../Modals/passModal.js";
-import { encryptPassword, decryptPassword } from "../Utils/crypto.js";
+import { encryptPassword, decryptPassword } from "../utils/crypto.js";
 
 export const Getpassword = async (req, res) => {
   const userid = req.user?._id;

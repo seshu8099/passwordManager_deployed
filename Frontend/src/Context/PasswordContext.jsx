@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect } from "react";
-import axios from "axios";
+import axios from "../api/axios.js";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
@@ -22,7 +22,7 @@ export const PasswordProvider = ({ children }) => {
     console.log(data);
     try {
       const res = await axios.post(
-        "http://localhost:8000/pwm/api/password/postpassword",
+        "/pwm/api/password/postpassword",
         data,
         {
           headers: {
@@ -54,7 +54,7 @@ export const PasswordProvider = ({ children }) => {
   const Getpassword = async () => {
     try {
       const res = await axios.get(
-        "http://localhost:8000/pwm/api/password/getpassword",
+        "/pwm/api/password/getpassword",
 
         {
           headers: {
@@ -80,7 +80,7 @@ export const PasswordProvider = ({ children }) => {
   const Deletepassword = async (pwid) => {
     try {
       const res = await axios.delete(
-        `http://localhost:8000/pwm/api/password/deletepassword/${pwid}`,
+        `/pwm/api/password/deletepassword/${pwid}`,
 
         {
           headers: {
@@ -109,7 +109,7 @@ export const PasswordProvider = ({ children }) => {
     console.log(prevvalue, newpwddata);
     try {
       const res = await axios.put(
-        `http://localhost:8000/pwm/api/password/updatepassword/${prevvalue?._id}`,
+        `/pwm/api/password/updatepassword/${prevvalue?._id}`,
         newpwddata,
 
         {
@@ -142,7 +142,7 @@ export const PasswordProvider = ({ children }) => {
   const LogoutUser=async()=>{
     try {
       
-      const res=await axios.get("http://localhost:8000/pwm/api/user/logout",{
+      const res=await axios.get("/pwm/api/user/logout",{
         headers:{
           "auth-token":localStorage.getItem("token")
         }
