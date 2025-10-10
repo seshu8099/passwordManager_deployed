@@ -9,16 +9,20 @@ import cors from "cors"
 const app=express();
 let PORT=process.env.PORT||8000
 
+// Establish database connection before defining routes
+await DatabaseConnection();
 
 //  middleware 
 
 app.use(cors(corsOptions))
+app.use(cors()); // Use cors with default settings
 app.use(express.json());
 
 app.use(express.urlencoded({extended: true}))
 
 
 // route middlewere
+// route middleware
 app.use("/pwm/api/user",useRoute)
 app.use("/pwm/api/password",passwordRoute)
 app.get("/", (req, res) => {
@@ -35,3 +39,5 @@ app.listen(PORT,()=>{
     console.log(`server is running on http://localhost:${PORT}`)
 })
 })
+// Export the app for Vercel's serverless environment
+export default app;
